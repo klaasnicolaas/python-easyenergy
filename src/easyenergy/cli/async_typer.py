@@ -43,7 +43,7 @@ class AsyncTyper(SyncTyper):
 
     error_handlers: dict[type[Exception], HandleErrorFunc]
 
-    def callback(  # noqa: PLR0913  # ty:ignore[invalid-method-override]
+    def callback(  # noqa: PLR0913  # ty:ignore[incompatible-method-override]
         self,
         *,
         cls: type[TyperGroup] | None = None,
@@ -96,7 +96,7 @@ class AsyncTyper(SyncTyper):
 
         return decorator
 
-    def command(  # noqa: PLR0913  # ty:ignore[invalid-method-override]
+    def command(  # noqa: PLR0913  # ty:ignore[incompatible-method-override]
         self,
         name: str | None = None,
         *,
