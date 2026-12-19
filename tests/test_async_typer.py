@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import click
 import pytest
 import typer
 from typer.testing import CliRunner
@@ -33,7 +32,7 @@ def test_async_typer_supports_async_command_and_handler() -> None:
         raise typer.Exit(code=1)
 
     ok_result = runner.invoke(app, ["ok"])
-    with pytest.raises(click.exceptions.Exit) as exit_error:
+    with pytest.raises(typer.Exit) as exit_error:
         app(args=["fail"], prog_name="easyenergy", standalone_mode=False)
 
     assert ok_result.exit_code == 0

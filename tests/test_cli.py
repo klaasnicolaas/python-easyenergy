@@ -6,8 +6,9 @@ import json
 from datetime import UTC, date, datetime
 from typing import TYPE_CHECKING
 
-import click
 import pytest
+import typer
+from rich.text import Text
 from syrupy.assertion import SnapshotAssertion
 from typer.testing import CliRunner
 
@@ -57,7 +58,7 @@ def _normalize_cli_output(output: str) -> str:
 
 def _plain_cli_output(output: str) -> str:
     """Return CLI output without ANSI styling."""
-    return click.unstyle(output)
+    return Text.from_ansi(output).plain
 
 
 def _load_energy(
@@ -380,7 +381,7 @@ def test_cli_error_handlers(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     """Test the Rich-backed error handlers."""
-    with pytest.raises(click.exceptions.Exit) as exit_error:
+    with pytest.raises(typer.Exit) as exit_error:
         handler()(exception)
 
     captured = capsys.readouterr()
