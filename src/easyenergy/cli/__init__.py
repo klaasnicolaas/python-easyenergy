@@ -73,7 +73,7 @@ LimitOption = Annotated[
     int | None,
     typer.Option(
         "--limit",
-        min=1,
+        ge=1,
         help="Max intervals to print. Defaults to all returned intervals.",
     ),
 ]
