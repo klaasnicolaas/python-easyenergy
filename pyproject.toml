@@ -27,7 +27,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-cli = ["typer>=0.24.0,<1.0.0"]
+cli = ["typer>=0.33.0,<1.0.0"]
 
 [project.scripts]
 easyenergy = "easyenergy.cli:cli"
